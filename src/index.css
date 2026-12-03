@@ -35,10 +35,15 @@
   /* Sidebar Vesper */
   --btcc-sidebar-bg: #121212;
   --btcc-sidebar-border: #232323;
+  --btcc-sidebar-brand: #ffffff;
+  --btcc-sidebar-brand-icon: #ffc799;
   --btcc-sidebar-text: #a6a6a6;
   --btcc-sidebar-hover: rgba(255, 255, 255, 0.05);
+  --btcc-sidebar-hover-text: #ffffff;
   --btcc-sidebar-active-bg: rgba(255, 199, 153, 0.14);
   --btcc-sidebar-active-text: #ffc799;
+  --btcc-sidebar-active-border: #ffc799;
+  --btcc-sidebar-footer: #707078;
 
   /* Login hero */
   --btcc-hero-bg: radial-gradient(circle at 18% 20%, rgba(255, 199, 153, 0.18), transparent 45%),
@@ -70,7 +75,9 @@
   --bs-info: #82cfff;
   --bs-info-rgb: 130, 207, 255;
   --bs-link-color: #ffc799;
+  --bs-link-color-rgb: 255, 199, 153;
   --bs-link-hover-color: #ffd8b8;
+  --bs-link-hover-color-rgb: 255, 216, 184;
 }
 
 [data-theme='light'] {
@@ -102,13 +109,18 @@
   --btcc-info: #0e7490;
   --btcc-conflict-bg: #fdf0f0;
 
-  /* Sidebar obsidian consistente com o preset Vesper */
-  --btcc-sidebar-bg: #161618;
-  --btcc-sidebar-border: #262629;
-  --btcc-sidebar-text: #b4b4bb;
-  --btcc-sidebar-hover: rgba(255, 255, 255, 0.06);
-  --btcc-sidebar-active-bg: rgba(255, 199, 153, 0.16);
-  --btcc-sidebar-active-text: #ffc799;
+  /* Sidebar clara no modo claro */
+  --btcc-sidebar-bg: #ffffff;
+  --btcc-sidebar-border: #e5e1d8;
+  --btcc-sidebar-brand: #1c1b18;
+  --btcc-sidebar-brand-icon: #c46624;
+  --btcc-sidebar-text: #57534a;
+  --btcc-sidebar-hover: #f3f1eb;
+  --btcc-sidebar-hover-text: #1c1b18;
+  --btcc-sidebar-active-bg: rgba(196, 102, 36, 0.12);
+  --btcc-sidebar-active-text: #c46624;
+  --btcc-sidebar-active-border: #c46624;
+  --btcc-sidebar-footer: #8a857b;
 
   --btcc-hero-bg: radial-gradient(circle at 18% 20%, rgba(255, 199, 153, 0.2), transparent 45%),
     radial-gradient(circle at 82% 78%, rgba(153, 255, 228, 0.14), transparent 48%),
@@ -138,7 +150,9 @@
   --bs-info: #0e7490;
   --bs-info-rgb: 14, 116, 144;
   --bs-link-color: #c46624;
+  --bs-link-color-rgb: 196, 102, 36;
   --bs-link-hover-color: #a8541a;
+  --bs-link-hover-color-rgb: 168, 84, 26;
 }
 
 body {
@@ -332,7 +346,7 @@ body {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  color: #ffffff;
+  color: var(--btcc-sidebar-brand);
   font-size: 1.25rem;
   font-weight: 700;
   padding: 0.25rem 0.75rem 1.5rem;
@@ -341,7 +355,7 @@ body {
 }
 
 .btcc-sidebar-brand i {
-  color: #ffc799;
+  color: var(--btcc-sidebar-brand-icon);
 }
 
 .btcc-sidebar .nav-link {
@@ -360,20 +374,20 @@ body {
 
 .btcc-sidebar .nav-link:hover {
   background-color: var(--btcc-sidebar-hover);
-  color: #ffffff;
+  color: var(--btcc-sidebar-hover-text);
 }
 
 .btcc-sidebar .nav-link.active {
   background-color: var(--btcc-sidebar-active-bg);
   color: var(--btcc-sidebar-active-text);
-  border-left-color: #ffc799;
+  border-left-color: var(--btcc-sidebar-active-border);
 }
 
 .btcc-sidebar-footer {
   margin-top: auto;
   padding: 1rem 0.75rem 0.25rem;
   font-size: 0.75rem;
-  color: #707078;
+  color: var(--btcc-sidebar-footer);
 }
 
 .btcc-main-wrapper {

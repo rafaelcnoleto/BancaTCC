@@ -129,7 +129,7 @@ export const Login = () => {
             aria-label={tema === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
           >
             <i className={`bi ${tema === 'dark' ? 'bi-sun' : 'bi-moon-stars'} me-1`} aria-hidden="true" />
-            {tema === 'dark' ? 'Modo claro' : 'Modo Vesper'}
+            {tema === 'dark' ? 'Modo claro' : 'Modo escuro'}
           </button>
         </div>
 

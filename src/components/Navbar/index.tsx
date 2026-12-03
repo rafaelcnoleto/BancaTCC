@@ -46,11 +46,11 @@ export const Navbar = ({
             className="btn btn-outline-secondary btn-sm btcc-theme-toggle"
             onClick={onAlternarTema}
             aria-label={ehEscuro ? 'Ativar modo claro' : 'Ativar modo escuro'}
-            title={ehEscuro ? 'Mudar para modo claro' : 'Mudar para modo escuro (Vesper)'}
+            title={ehEscuro ? 'Mudar para modo claro' : 'Mudar para modo escuro'}
           >
             <i className={`bi ${ehEscuro ? 'bi-sun' : 'bi-moon-stars'}`} aria-hidden="true" />
             <span className="d-none d-md-inline ms-1">
-              {ehEscuro ? 'Claro' : 'Vesper'}
+              {ehEscuro ? 'Claro' : 'Escuro'}
             </span>
           </button>
 
