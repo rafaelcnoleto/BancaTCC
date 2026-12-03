@@ -1,0 +1,673 @@
+/* ==========================================================================
+   BancaTCC — Paleta inspirada no preset Vesper (Dark padrão + Light Daylight)
+   ========================================================================== */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --btcc-bg: #101010;
+  --btcc-surface: #161616;
+  --btcc-surface-elevated: #1c1c1c;
+  --btcc-surface-subtle: #1b1b1b;
+  --btcc-border: #262626;
+  --btcc-border-strong: #363636;
+
+  --btcc-text: #ededed;
+  --btcc-text-muted: #9a9a9a;
+
+  /* Cores primárias e secundárias (Vesper Peach & Mint) */
+  --btcc-primary: #ffc799;
+  --btcc-primary-hover: #ffb377;
+  --btcc-primary-contrast: #101010;
+  --btcc-primary-soft: rgba(255, 199, 153, 0.14);
+
+  --btcc-secondary: #99ffe4;
+  --btcc-secondary-hover: #73f7d4;
+  --btcc-secondary-contrast: #0a1f19;
+  --btcc-secondary-soft: rgba(153, 255, 228, 0.13);
+
+  --btcc-warning: #ffcf70;
+  --btcc-danger: #ff8080;
+  --btcc-info: #82cfff;
+  --btcc-conflict-bg: rgba(255, 128, 128, 0.12);
+
+  /* Sidebar Vesper */
+  --btcc-sidebar-bg: #121212;
+  --btcc-sidebar-border: #232323;
+  --btcc-sidebar-text: #a6a6a6;
+  --btcc-sidebar-hover: rgba(255, 255, 255, 0.05);
+  --btcc-sidebar-active-bg: rgba(255, 199, 153, 0.14);
+  --btcc-sidebar-active-text: #ffc799;
+
+  /* Login hero */
+  --btcc-hero-bg: radial-gradient(circle at 18% 20%, rgba(255, 199, 153, 0.18), transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(153, 255, 228, 0.12), transparent 48%),
+    linear-gradient(155deg, #141414 0%, #0d0d0d 100%);
+  --btcc-hero-border: #242424;
+
+  /* Bootstrap 5 semantic tokens */
+  --bs-body-bg: var(--btcc-bg);
+  --bs-body-color: var(--btcc-text);
+  --bs-secondary-color: var(--btcc-text-muted);
+  --bs-border-color: var(--btcc-border);
+  --bs-card-bg: var(--btcc-surface);
+  --bs-modal-bg: var(--btcc-surface);
+  --bs-list-group-bg: transparent;
+  --bs-list-group-border-color: var(--btcc-border);
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--btcc-text);
+  --bs-table-border-color: var(--btcc-border);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.03);
+  --bs-primary: #ffc799;
+  --bs-primary-rgb: 255, 199, 153;
+  --bs-success: #99ffe4;
+  --bs-success-rgb: 153, 255, 228;
+  --bs-warning: #ffcf70;
+  --bs-warning-rgb: 255, 207, 112;
+  --bs-danger: #ff8080;
+  --bs-danger-rgb: 255, 128, 128;
+  --bs-info: #82cfff;
+  --bs-info-rgb: 130, 207, 255;
+  --bs-link-color: #ffc799;
+  --bs-link-hover-color: #ffd8b8;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --btcc-bg: #f6f5f1;
+  --btcc-surface: #ffffff;
+  --btcc-surface-elevated: #ffffff;
+  --btcc-surface-subtle: #efede7;
+  --btcc-border: #e5e1d8;
+  --btcc-border-strong: #d3cdc0;
+
+  --btcc-text: #1c1b18;
+  --btcc-text-muted: #656159;
+
+  /* Cores primárias e secundárias (Vesper Daylight) */
+  --btcc-primary: #c46624;
+  --btcc-primary-hover: #a8541a;
+  --btcc-primary-contrast: #ffffff;
+  --btcc-primary-soft: rgba(196, 102, 36, 0.12);
+
+  --btcc-secondary: #0d8a6a;
+  --btcc-secondary-hover: #0a7056;
+  --btcc-secondary-contrast: #ffffff;
+  --btcc-secondary-soft: rgba(13, 138, 106, 0.12);
+
+  --btcc-warning: #d98218;
+  --btcc-danger: #d64545;
+  --btcc-info: #0e7490;
+  --btcc-conflict-bg: #fdf0f0;
+
+  /* Sidebar obsidian consistente com o preset Vesper */
+  --btcc-sidebar-bg: #161618;
+  --btcc-sidebar-border: #262629;
+  --btcc-sidebar-text: #b4b4bb;
+  --btcc-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --btcc-sidebar-active-bg: rgba(255, 199, 153, 0.16);
+  --btcc-sidebar-active-text: #ffc799;
+
+  --btcc-hero-bg: radial-gradient(circle at 18% 20%, rgba(255, 199, 153, 0.2), transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(153, 255, 228, 0.14), transparent 48%),
+    linear-gradient(155deg, #1b1b1e 0%, #111113 100%);
+  --btcc-hero-border: #28282c;
+
+  --bs-body-bg: var(--btcc-bg);
+  --bs-body-color: var(--btcc-text);
+  --bs-secondary-color: var(--btcc-text-muted);
+  --bs-border-color: var(--btcc-border);
+  --bs-card-bg: var(--btcc-surface);
+  --bs-modal-bg: var(--btcc-surface);
+  --bs-list-group-bg: transparent;
+  --bs-list-group-border-color: var(--btcc-border);
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--btcc-text);
+  --bs-table-border-color: var(--btcc-border);
+  --bs-table-hover-bg: rgba(28, 27, 24, 0.03);
+  --bs-primary: #c46624;
+  --bs-primary-rgb: 196, 102, 36;
+  --bs-success: #0d8a6a;
+  --bs-success-rgb: 13, 138, 106;
+  --bs-warning: #d98218;
+  --bs-warning-rgb: 217, 130, 24;
+  --bs-danger: #d64545;
+  --bs-danger-rgb: 214, 69, 69;
+  --bs-info: #0e7490;
+  --bs-info-rgb: 14, 116, 144;
+  --bs-link-color: #c46624;
+  --bs-link-hover-color: #a8541a;
+}
+
+body {
+  background-color: var(--btcc-bg);
+  color: var(--btcc-text);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  margin: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+.display-6 {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Overrides de Botões, Formulários, Badges e Superfícies Bootstrap 5
+   ========================================================================== */
+
+.btn-primary {
+  --bs-btn-bg: var(--btcc-primary);
+  --bs-btn-border-color: var(--btcc-primary);
+  --bs-btn-color: var(--btcc-primary-contrast);
+  --bs-btn-hover-bg: var(--btcc-primary-hover);
+  --bs-btn-hover-border-color: var(--btcc-primary-hover);
+  --bs-btn-hover-color: var(--btcc-primary-contrast);
+  --bs-btn-active-bg: var(--btcc-primary-hover);
+  --bs-btn-active-border-color: var(--btcc-primary-hover);
+  --bs-btn-active-color: var(--btcc-primary-contrast);
+  --bs-btn-disabled-bg: var(--btcc-primary);
+  --bs-btn-disabled-border-color: var(--btcc-primary);
+  --bs-btn-disabled-color: var(--btcc-primary-contrast);
+  font-weight: 600;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--btcc-primary);
+  --bs-btn-border-color: var(--btcc-primary);
+  --bs-btn-hover-bg: var(--btcc-primary);
+  --bs-btn-hover-border-color: var(--btcc-primary);
+  --bs-btn-hover-color: var(--btcc-primary-contrast);
+  --bs-btn-active-bg: var(--btcc-primary);
+  --bs-btn-active-border-color: var(--btcc-primary);
+  --bs-btn-active-color: var(--btcc-primary-contrast);
+}
+
+.btn-success {
+  --bs-btn-bg: var(--btcc-secondary);
+  --bs-btn-border-color: var(--btcc-secondary);
+  --bs-btn-color: var(--btcc-secondary-contrast);
+  --bs-btn-hover-bg: var(--btcc-secondary-hover);
+  --bs-btn-hover-border-color: var(--btcc-secondary-hover);
+  --bs-btn-hover-color: var(--btcc-secondary-contrast);
+  --bs-btn-active-bg: var(--btcc-secondary-hover);
+  --bs-btn-active-border-color: var(--btcc-secondary-hover);
+  --bs-btn-active-color: var(--btcc-secondary-contrast);
+  font-weight: 600;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--btcc-text);
+  --bs-btn-border-color: var(--btcc-border-strong);
+  --bs-btn-hover-bg: var(--btcc-surface-subtle);
+  --bs-btn-hover-border-color: var(--btcc-border-strong);
+  --bs-btn-hover-color: var(--btcc-text);
+  --bs-btn-active-bg: var(--btcc-surface-subtle);
+  --bs-btn-active-color: var(--btcc-text);
+}
+
+.text-primary {
+  color: var(--btcc-primary) !important;
+}
+
+.text-success {
+  color: var(--btcc-secondary) !important;
+}
+
+.text-danger {
+  color: var(--btcc-danger) !important;
+}
+
+.text-warning {
+  color: var(--btcc-warning) !important;
+}
+
+.text-info {
+  color: var(--btcc-info) !important;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--btcc-surface-elevated);
+  border-color: var(--btcc-border-strong);
+  color: var(--btcc-text);
+  border-radius: 0.6rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--btcc-surface-elevated);
+  color: var(--btcc-text);
+  border-color: var(--btcc-primary);
+  box-shadow: 0 0 0 0.2rem var(--btcc-primary-soft);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  background-color: var(--btcc-surface-subtle);
+  color: var(--btcc-text-muted);
+}
+
+/* Badges adaptados ao contraste Vesper */
+.btcc-badge-neutral {
+  background-color: var(--btcc-surface-subtle);
+  color: var(--btcc-text);
+  border: 1px solid var(--btcc-border-strong);
+}
+
+.text-bg-primary {
+  background-color: var(--btcc-primary) !important;
+  color: var(--btcc-primary-contrast) !important;
+}
+
+.text-bg-success {
+  background-color: var(--btcc-secondary) !important;
+  color: var(--btcc-secondary-contrast) !important;
+}
+
+.text-bg-light {
+  background-color: var(--btcc-surface-subtle) !important;
+  color: var(--btcc-text) !important;
+  border: 1px solid var(--btcc-border-strong);
+}
+
+.btcc-surface-subtle {
+  background-color: var(--btcc-surface-subtle);
+  border: 1px solid var(--btcc-border);
+  color: var(--btcc-text);
+}
+
+.btcc-surface-elevated {
+  background-color: var(--btcc-surface-elevated);
+  border: 1px solid var(--btcc-border);
+  color: var(--btcc-text);
+}
+
+.btcc-icon-btn {
+  color: var(--btcc-text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+}
+
+.btcc-icon-btn:hover {
+  color: var(--btcc-primary);
+  background-color: var(--btcc-surface-subtle);
+}
+
+.btcc-theme-toggle {
+  border-radius: 999px;
+  padding-inline: 0.7rem;
+}
+
+/* ==========================================================================
+   Layout principal com Sidebar fixa em desktop
+   ========================================================================== */
+
+.btcc-app-shell {
+  min-height: 100vh;
+  display: flex;
+  background-color: var(--btcc-bg);
+}
+
+.btcc-sidebar {
+  width: 248px;
+  min-width: 248px;
+  background-color: var(--btcc-sidebar-bg);
+  border-right: 1px solid var(--btcc-sidebar-border);
+  color: var(--btcc-sidebar-text);
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 0.85rem;
+}
+
+.btcc-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem 1.5rem;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.btcc-sidebar-brand i {
+  color: #ffc799;
+}
+
+.btcc-sidebar .nav-link {
+  color: var(--btcc-sidebar-text);
+  border-radius: 0.6rem;
+  padding: 0.625rem 0.875rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.925rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-left: 2px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btcc-sidebar .nav-link:hover {
+  background-color: var(--btcc-sidebar-hover);
+  color: #ffffff;
+}
+
+.btcc-sidebar .nav-link.active {
+  background-color: var(--btcc-sidebar-active-bg);
+  color: var(--btcc-sidebar-active-text);
+  border-left-color: #ffc799;
+}
+
+.btcc-sidebar-footer {
+  margin-top: auto;
+  padding: 1rem 0.75rem 0.25rem;
+  font-size: 0.75rem;
+  color: #707078;
+}
+
+.btcc-main-wrapper {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.btcc-topbar {
+  background-color: var(--btcc-surface);
+  border-bottom: 1px solid var(--btcc-border);
+  padding: 0.75rem 1.75rem;
+}
+
+.btcc-content {
+  padding: 1.75rem;
+  flex: 1;
+}
+
+.btcc-card {
+  border: 1px solid var(--btcc-border);
+  border-radius: 0.85rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  background-color: var(--btcc-surface);
+  color: var(--btcc-text);
+}
+
+.btcc-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--btcc-primary), var(--btcc-secondary));
+  color: #101010;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Tela de Login Split-Screen (Figma 01 + Estética Vesper)
+   ========================================================================== */
+
+.btcc-login-wrapper {
+  min-height: 100vh;
+  display: flex;
+}
+
+.btcc-login-hero {
+  background: var(--btcc-hero-bg);
+  border-right: 1px solid var(--btcc-hero-border);
+  color: #f4f4f5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3.5rem;
+}
+
+.btcc-login-hero-accent {
+  color: #ffc799;
+}
+
+.btcc-login-hero-mint {
+  color: #99ffe4;
+}
+
+.btcc-login-panel {
+  background-color: var(--btcc-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+}
+
+.btcc-login-theme-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+}
+
+.btcc-login-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--btcc-surface);
+  border: 1px solid var(--btcc-border);
+  border-radius: 0.9rem;
+  padding: 2.15rem;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+}
+
+.btcc-quick-cred-btn {
+  background-color: var(--btcc-surface-subtle);
+  border: 1px solid var(--btcc-border-strong);
+  color: var(--btcc-text);
+  border-radius: 0.6rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.btcc-quick-cred-btn:hover {
+  border-color: var(--btcc-primary);
+  background-color: var(--btcc-primary-soft);
+  color: var(--btcc-text);
+}
+
+/* ==========================================================================
+   Stepper 5 etapas (Figma 02)
+   ========================================================================== */
+
+.btcc-stepper {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  position: relative;
+  padding-top: 0.5rem;
+}
+
+.btcc-step-item {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.btcc-step-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  margin-bottom: 0.4rem;
+}
+
+.btcc-step-done {
+  background-color: var(--btcc-secondary);
+  color: var(--btcc-secondary-contrast);
+}
+
+.btcc-step-current {
+  background-color: var(--btcc-primary);
+  color: var(--btcc-primary-contrast);
+}
+
+.btcc-step-pending {
+  background-color: var(--btcc-surface-subtle);
+  color: var(--btcc-text-muted);
+  border: 1.5px solid var(--btcc-border-strong);
+}
+
+/* ==========================================================================
+   Área de upload drag-and-drop (Figma 03)
+   ========================================================================== */
+
+.btcc-dropzone {
+  border: 1.5px dashed var(--btcc-border-strong);
+  border-radius: 0.85rem;
+  background-color: var(--btcc-surface-subtle);
+  padding: 2rem 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.btcc-dropzone:hover,
+.btcc-dropzone-active {
+  border-color: var(--btcc-primary);
+  background-color: var(--btcc-primary-soft);
+}
+
+.btcc-dropzone-error {
+  border-color: var(--btcc-danger);
+  background-color: var(--btcc-conflict-bg);
+}
+
+/* ==========================================================================
+   Slots de disponibilidade (Figma 04)
+   ========================================================================== */
+
+.btcc-slot-btn {
+  width: 100%;
+  border-radius: 0.55rem;
+  padding: 0.45rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.btcc-slot-free {
+  background-color: var(--btcc-secondary-soft);
+  color: var(--btcc-secondary);
+  border-color: rgba(153, 255, 228, 0.32);
+}
+
+[data-theme='light'] .btcc-slot-free {
+  border-color: rgba(13, 138, 106, 0.35);
+}
+
+.btcc-slot-free:hover {
+  filter: brightness(1.08);
+  border-color: var(--btcc-secondary);
+}
+
+.btcc-slot-selected {
+  background-color: var(--btcc-primary);
+  color: var(--btcc-primary-contrast);
+  border-color: var(--btcc-primary);
+}
+
+.btcc-slot-busy {
+  background-color: var(--btcc-surface-subtle);
+  color: var(--btcc-text-muted);
+  border-color: var(--btcc-border);
+  text-decoration: line-through;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Linha com conflito de sala (Figma 05) */
+.btcc-row-conflict > td {
+  background-color: var(--btcc-conflict-bg) !important;
+}
+
+.btcc-table-head th {
+  background-color: var(--btcc-surface-subtle);
+  color: var(--btcc-text-muted);
+  border-bottom-color: var(--btcc-border);
+}
+
+.list-group-item-action.active {
+  background-color: var(--btcc-primary-soft);
+  border-color: var(--btcc-primary) !important;
+  color: var(--btcc-text);
+}
+
+@media (max-width: 991.98px) {
+  .btcc-app-shell {
+    flex-direction: column;
+  }
+
+  .btcc-sidebar {
+    width: 100%;
+    min-width: 100%;
+    padding: 0.75rem 1rem;
+    border-right: none;
+    border-bottom: 1px solid var(--btcc-sidebar-border);
+  }
+
+  .btcc-sidebar-footer {
+    display: none;
+  }
+
+  .btcc-content {
+    padding: 1rem;
+  }
+
+  .btcc-login-hero {
+    padding: 2rem 1.5rem;
+    border-right: none;
+    border-bottom: 1px solid var(--btcc-hero-border);
+  }
+
+  .btcc-login-theme-btn {
+    position: static;
+    align-self: flex-end;
+    margin-bottom: 1rem;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  .btcc-app-shell,
+  .btcc-content,
+  .btcc-surface-subtle,
+  .btcc-card {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .btcc-card {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
