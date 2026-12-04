@@ -190,6 +190,21 @@ export const verificarDisponibilidadeComum = (
   });
 };
 
+/**
+ * Verifica se a data de início da banca está contida na janela de agendamento do período letivo.
+ */
+export const estaNaJanelaAgendamento = (
+  dataHoraInicio: string,
+  inicioAgendamento: string,
+  fimAgendamento: string
+): boolean => {
+  const dataParte = dataHoraInicio.includes('T') ? dataHoraInicio.split('T')[0] : dataHoraInicio;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dataParte)) {
+    return false;
+  }
+  return dataParte >= inicioAgendamento && dataParte <= fimAgendamento;
+};
+
 export interface ResultadoCalculado {
   todosTitularesAvaliaram: boolean;
   totalTitulares: number;

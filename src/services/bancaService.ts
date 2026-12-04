@@ -2,13 +2,17 @@ import { request, semId } from './api';
 import {
   buscarConflitoProfessor,
   buscarConflitoSala,
+  estaNaJanelaAgendamento,
+  verificarDisponibilidadeComum,
   type Banca,
   type ModalidadeBanca,
   type NovaBanca,
 } from '../models';
 import { alunoService } from './alunoService';
+import { disponibilidadeService } from './disponibilidadeService';
 import { membroBancaService } from './membroBancaService';
 import { notificacaoService } from './notificacaoService';
+import { periodoService } from './periodoService';
 import { professorService } from './professorService';
 import { tccService } from './tccService';
 import { usuarioService } from './usuarioService';
@@ -59,13 +63,50 @@ export const bancaService = {
       throw new Error('A solicitação de banca só é permitida para TCC com status APTO_BANCA.');
     }
 
-    const [todasBancas, todosMembros, todosProfessores, coordenadores, aluno] = await Promise.all([
+    const [
+      todasBancas,
+      todosMembros,
+      todosProfessores,
+      coordenadores,
+      aluno,
+      disponibilidades,
+      periodo,
+    ] = await Promise.all([
       bancaService.listar(),
       membroBancaService.listar(),
       professorService.listar(),
       usuarioService.listarPorPerfil('COORDENADOR'),
       alunoService.buscarPorId(tcc.alunoId),
+      disponibilidadeService.listar(),
+      periodoService.buscarPorId(tcc.periodoId),
     ]);
+
+    if (
+      periodo &&
+      !estaNaJanelaAgendamento(
+        params.dataHoraInicio,
+        periodo.inicioAgendamento,
+        periodo.fimAgendamento
+      )
+    ) {
+      throw new Error(
+        `A data escolhida deve estar dentro da janela de agendamento do período ${periodo.descricao}.`
+      );
+    }
+
+    const titularesIds = [params.presidenteProfessorId, ...params.avaliadorIds];
+    if (
+      !verificarDisponibilidadeComum(
+        disponibilidades,
+        titularesIds,
+        params.dataHoraInicio,
+        params.duracaoMinutos
+      )
+    ) {
+      throw new Error(
+        'O horário escolhido está fora da disponibilidade cadastrada dos professores titulares.'
+      );
+    }
 
     const salaEfetivaId = params.modalidade === 'REMOTA' ? null : params.salaId;
     if (params.modalidade !== 'REMOTA' && salaEfetivaId === null) {

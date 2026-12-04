@@ -14,6 +14,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import {
   buscarConflitoProfessor,
   buscarConflitoSala,
+  estaNaJanelaAgendamento,
   formatarDataBR,
   formatarDataHoraBR,
   prefixoTitulacao,
@@ -135,7 +136,10 @@ export const SolicitarBanca = () => {
       setBancas(listaBancas);
       setMembros(listaMembros);
       setDisponibilidades(listaDisps);
-      setPeriodoAtivo(listaPeriodos[0] ?? null);
+      const periodoDoTcc = tccEncontrado
+        ? listaPeriodos.find((p) => p.id === tccEncontrado.periodoId) ?? listaPeriodos[0] ?? null
+        : listaPeriodos[0] ?? null;
+      setPeriodoAtivo(periodoDoTcc);
 
       if (tccEncontrado) {
         const listaArquivos = await arquivoService.listarPorTcc(tccEncontrado.id);
@@ -383,6 +387,27 @@ export const SolicitarBanca = () => {
     }
     if (!dataHoraSelecionada) {
       errs.dataHora = 'Selecione um horário livre na grade ou informe uma data e hora.';
+    } else if (
+      periodoAtivo &&
+      !estaNaJanelaAgendamento(
+        dataHoraSelecionada,
+        periodoAtivo.inicioAgendamento,
+        periodoAtivo.fimAgendamento
+      )
+    ) {
+      errs.dataHora = `A data deve estar dentro da janela do período ${periodoAtivo.descricao} (${formatarDataBR(
+        periodoAtivo.inicioAgendamento
+      )} a ${formatarDataBR(periodoAtivo.fimAgendamento)}).`;
+    } else if (
+      !verificarDisponibilidadeComum(
+        disponibilidades,
+        professoresTitularesIds,
+        dataHoraSelecionada,
+        duracaoNum
+      )
+    ) {
+      errs.dataHora =
+        'O horário escolhido está fora da disponibilidade cadastrada pelos professores titulares.';
     } else if (conflitoProfessorAtual) {
       errs.dataHora = `Conflito de agenda: ${nomeProfessor(
         conflitoProfessorAtual.professorId
@@ -558,9 +583,19 @@ export const SolicitarBanca = () => {
                 label="Ou informe outra data e hora dentro do período"
                 type="datetime-local"
                 value={dataHoraSelecionada.slice(0, 16)}
-                onChange={(val) =>
-                  setDataHoraSelecionada(val ? (val.length === 16 ? `${val}:00` : val) : '')
+                min={periodoAtivo ? `${periodoAtivo.inicioAgendamento}T00:00` : undefined}
+                max={periodoAtivo ? `${periodoAtivo.fimAgendamento}T23:59` : undefined}
+                helpText={
+                  periodoAtivo
+                    ? `Janela do período ${periodoAtivo.descricao}: ${formatarDataBR(
+                        periodoAtivo.inicioAgendamento
+                      )} a ${formatarDataBR(periodoAtivo.fimAgendamento)}.`
+                    : undefined
                 }
+                onChange={(val) => {
+                  setDataHoraSelecionada(val ? (val.length === 16 ? `${val}:00` : val) : '');
+                  setErrosForm((prev) => ({ ...prev, dataHora: '' }));
+                }}
                 error={errosForm.dataHora}
               />
             </Card>
