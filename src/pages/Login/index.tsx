@@ -79,7 +79,7 @@ export const Login = () => {
   const autenticar = async (emailAlvo: string, senhaAlvo: string) => {
     setErroGeral(null);
     try {
-      await entrar(emailAlvo, senhaAlvo);
+      await entrar(emailAlvo, senhaAlvo, lembrar);
       navigate('/inicio', { replace: true });
     } catch (err) {
       setErroGeral(err instanceof Error ? err.message : 'Erro ao autenticar.');

@@ -11,8 +11,19 @@ export interface SessaoUsuario {
   professor: Professor | null;
 }
 
+const limparStorages = (): void => {
+  localStorage.removeItem(STORAGE_KEY);
+  sessionStorage.removeItem(STORAGE_KEY);
+};
+
+const salvarSessao = (sessao: SessaoUsuario, lembrar: boolean): void => {
+  limparStorages();
+  const destino = lembrar ? localStorage : sessionStorage;
+  destino.setItem(STORAGE_KEY, JSON.stringify(sessao));
+};
+
 export const authService = {
-  login: async (email: string, senha: string): Promise<SessaoUsuario> => {
+  login: async (email: string, senha: string, lembrar = true): Promise<SessaoUsuario> => {
     const emailLimpo = email.trim().toLowerCase();
     const encontrados = await usuarioService.buscarPorEmail(emailLimpo);
     const usuario = encontrados.find(
@@ -34,13 +45,14 @@ export const authService = {
         : null;
 
     const sessao: SessaoUsuario = { usuario, aluno, professor };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(sessao));
+    salvarSessao(sessao, lembrar);
     return sessao;
   },
 
   obterSessao: (): SessaoUsuario | null => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw =
+        localStorage.getItem(STORAGE_KEY) ?? sessionStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
       return JSON.parse(raw) as SessaoUsuario;
     } catch {
@@ -51,7 +63,7 @@ export const authService = {
   recarregarSessao: async (usuarioId: number): Promise<SessaoUsuario | null> => {
     const usuario = await usuarioService.buscarPorId(usuarioId);
     if (!usuario || !usuario.ativo) {
-      localStorage.removeItem(STORAGE_KEY);
+      limparStorages();
       return null;
     }
     const aluno =
@@ -61,11 +73,12 @@ export const authService = {
         ? await professorService.buscarPorUsuarioId(usuario.id)
         : null;
     const sessao: SessaoUsuario = { usuario, aluno, professor };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(sessao));
+    const lembrar = localStorage.getItem(STORAGE_KEY) !== null;
+    salvarSessao(sessao, lembrar);
     return sessao;
   },
 
   logout: (): void => {
-    localStorage.removeItem(STORAGE_KEY);
+    limparStorages();
   },
 };

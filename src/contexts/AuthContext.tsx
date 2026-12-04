@@ -12,7 +12,7 @@ interface AuthContextValue {
   periodoAtivo: PeriodoLetivo | null;
   naoLidas: number;
   carregandoSessao: boolean;
-  entrar: (email: string, senha: string) => Promise<SessaoUsuario>;
+  entrar: (email: string, senha: string, lembrar?: boolean) => Promise<SessaoUsuario>;
   sair: () => void;
   atualizarContadores: () => Promise<void>;
 }
@@ -45,10 +45,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     void atualizarContadores();
   }, [atualizarContadores, sessao?.usuario.id]);
 
-  const entrar = async (email: string, senha: string): Promise<SessaoUsuario> => {
+  const entrar = async (
+    email: string,
+    senha: string,
+    lembrar = true
+  ): Promise<SessaoUsuario> => {
     setCarregandoSessao(true);
     try {
-      const novaSessao = await authService.login(email, senha);
+      const novaSessao = await authService.login(email, senha, lembrar);
       setSessao(novaSessao);
       const [periodos, notificacoes] = await Promise.all([
         periodoService.listar(),
