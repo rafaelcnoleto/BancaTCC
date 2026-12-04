@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { TemaApp } from '../../contexts/ThemeContext';
 import type { PerfilUsuario } from '../../models';
+import { Button } from '../Button';
 
 export interface NavbarProps {
   usuarioNome: string;
@@ -31,8 +32,8 @@ export const Navbar = ({
   const ehEscuro = tema === 'dark';
 
   return (
-    <header className="btcc-topbar no-print">
-      <div className="d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <header className="navbar btcc-topbar no-print">
+      <div className="container-fluid px-0 d-flex flex-wrap align-items-center justify-content-between gap-3">
         <div className="d-flex align-items-center gap-2">
           <span className="text-body-secondary small">Período letivo</span>
           <span className="badge btcc-badge-neutral fw-semibold px-2 py-1">
@@ -41,9 +42,10 @@ export const Navbar = ({
         </div>
 
         <div className="d-flex align-items-center gap-2 gap-sm-3">
-          <button
-            type="button"
-            className="btn btn-outline-secondary btn-sm btcc-theme-toggle"
+          <Button
+            variant="outline-secondary"
+            size="sm"
+            className="btcc-theme-toggle"
             onClick={onAlternarTema}
             aria-label={ehEscuro ? 'Ativar modo claro' : 'Ativar modo escuro'}
             title={ehEscuro ? 'Mudar para modo claro' : 'Mudar para modo escuro'}
@@ -52,7 +54,7 @@ export const Navbar = ({
             <span className="d-none d-md-inline ms-1">
               {ehEscuro ? 'Claro' : 'Escuro'}
             </span>
-          </button>
+          </Button>
 
           <Link
             to="/notificacoes"
@@ -80,15 +82,15 @@ export const Navbar = ({
             </div>
           </div>
 
-          <button
-            type="button"
-            className="btn btn-outline-secondary btn-sm"
+          <Button
+            variant="outline-secondary"
+            size="sm"
+            icon="bi-box-arrow-right"
             onClick={onSair}
             title="Sair do sistema"
           >
-            <i className="bi bi-box-arrow-right me-1" aria-hidden="true" />
             Sair
-          </button>
+          </Button>
         </div>
       </div>
     </header>

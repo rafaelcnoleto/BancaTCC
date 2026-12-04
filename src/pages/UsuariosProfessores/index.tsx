@@ -425,29 +425,27 @@ export const UsuariosProfessores = () => {
         </div>
 
         <div className="btn-group" role="group" aria-label="Gerenciamento acadêmico">
-          <button
-            type="button"
-            className={`btn btn-sm ${
-              aba === 'professores' ? 'btn-primary' : 'btn-outline-primary'
-            }`}
+          <Button
+            size="sm"
+            variant={aba === 'professores' ? 'primary' : 'outline-primary'}
             onClick={() => setAba('professores')}
           >
             Professores ({professores.length})
-          </button>
-          <button
-            type="button"
-            className={`btn btn-sm ${aba === 'cursos' ? 'btn-primary' : 'btn-outline-primary'}`}
+          </Button>
+          <Button
+            size="sm"
+            variant={aba === 'cursos' ? 'primary' : 'outline-primary'}
             onClick={() => setAba('cursos')}
           >
             Cursos ({cursos.length})
-          </button>
-          <button
-            type="button"
-            className={`btn btn-sm ${aba === 'alunos' ? 'btn-primary' : 'btn-outline-primary'}`}
+          </Button>
+          <Button
+            size="sm"
+            variant={aba === 'alunos' ? 'primary' : 'outline-primary'}
             onClick={() => setAba('alunos')}
           >
             Alunos ({alunos.length})
-          </button>
+          </Button>
         </div>
       </div>
 

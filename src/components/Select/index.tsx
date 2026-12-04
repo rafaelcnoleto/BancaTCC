@@ -9,7 +9,7 @@ export interface SelectOption {
 export interface SelectProps {
   id: string;
   name?: string;
-  label: string;
+  label?: string;
   value: string | number;
   onChange: (value: string, event: ChangeEvent<HTMLSelectElement>) => void;
   options: SelectOption[];
@@ -17,6 +17,10 @@ export interface SelectProps {
   disabled?: boolean;
   error?: string;
   required?: boolean;
+  size?: 'sm' | 'lg';
+  containerClassName?: string;
+  selectClassName?: string;
+  ariaLabel?: string;
 }
 
 export const Select = ({
@@ -30,17 +34,25 @@ export const Select = ({
   disabled = false,
   error,
   required = false,
+  size,
+  containerClassName = 'mb-3',
+  selectClassName = '',
+  ariaLabel,
 }: SelectProps) => {
+  const sizeClass = size ? `form-select-${size}` : '';
   return (
-    <div className="mb-3">
-      <label htmlFor={id} className="form-label fw-medium">
-        {label}
-        {required && <span className="text-danger ms-1">*</span>}
-      </label>
+    <div className={containerClassName}>
+      {label && (
+        <label htmlFor={id} className="form-label fw-medium">
+          {label}
+          {required && <span className="text-danger ms-1">*</span>}
+        </label>
+      )}
       <select
         id={id}
         name={name ?? id}
-        className={`form-select ${error ? 'is-invalid' : ''}`}
+        aria-label={ariaLabel}
+        className={`form-select ${sizeClass} ${error ? 'is-invalid' : ''} ${selectClassName}`.trim()}
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value, e)}

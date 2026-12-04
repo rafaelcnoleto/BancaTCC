@@ -122,15 +122,16 @@ export const Login = () => {
 
       <div className="col-lg-6 btcc-login-panel">
         <div className="btcc-login-theme-btn">
-          <button
-            type="button"
-            className="btn btn-outline-secondary btn-sm btcc-theme-toggle"
+          <Button
+            variant="outline-secondary"
+            size="sm"
+            className="btcc-theme-toggle"
+            icon={tema === 'dark' ? 'bi-sun' : 'bi-moon-stars'}
             onClick={alternarTema}
             aria-label={tema === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
           >
-            <i className={`bi ${tema === 'dark' ? 'bi-sun' : 'bi-moon-stars'} me-1`} aria-hidden="true" />
             {tema === 'dark' ? 'Modo claro' : 'Modo escuro'}
-          </button>
+          </Button>
         </div>
 
         <div className="w-100 d-flex flex-column align-items-center gap-3">
@@ -179,13 +180,14 @@ export const Login = () => {
                     Lembrar-me
                   </label>
                 </div>
-                <button
-                  type="button"
-                  className="btn btn-link btn-sm p-0 text-decoration-none"
+                <Button
+                  variant="link"
+                  size="sm"
+                  className="p-0 text-decoration-none"
                   onClick={() => setModalEsqueci(true)}
                 >
                   Esqueci minha senha
-                </button>
+                </Button>
               </div>
 
               <Button
@@ -206,9 +208,10 @@ export const Login = () => {
             <div className="row g-2">
               {CREDENCIAIS_TESTE.map((cred) => (
                 <div className="col-sm-6" key={cred.email}>
-                  <button
-                    type="button"
-                    className="btn btn-sm w-100 text-start btcc-quick-cred-btn"
+                  <Button
+                    variant="outline-secondary"
+                    size="sm"
+                    className="w-100 text-start btcc-quick-cred-btn"
                     disabled={carregandoSessao}
                     onClick={() => {
                       setEmail(cred.email);
@@ -220,7 +223,7 @@ export const Login = () => {
                     <div className="text-body-secondary" style={{ fontSize: '0.7rem' }}>
                       {cred.subtitulo}
                     </div>
-                  </button>
+                  </Button>
                 </div>
               ))}
             </div>

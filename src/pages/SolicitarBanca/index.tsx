@@ -572,16 +572,13 @@ export const SolicitarBanca = () => {
 
               <div className="btn-group w-100 mb-3" role="group" aria-label="Modalidade">
                 {(['PRESENCIAL', 'REMOTA', 'HIBRIDA'] as ModalidadeBanca[]).map((mod) => (
-                  <button
+                  <Button
                     key={mod}
-                    type="button"
-                    className={`btn ${
-                      modalidade === mod ? 'btn-primary' : 'btn-outline-primary'
-                    }`}
+                    variant={modalidade === mod ? 'primary' : 'outline-primary'}
                     onClick={() => setModalidade(mod)}
                   >
                     {mod === 'PRESENCIAL' ? 'Presencial' : mod === 'REMOTA' ? 'Remota' : 'Híbrida'}
-                  </button>
+                  </Button>
                 ))}
               </div>
 

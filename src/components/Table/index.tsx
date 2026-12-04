@@ -14,6 +14,7 @@ export interface TableProps<T> {
   emptyMessage?: string;
   rowClassName?: (item: T) => string;
   renderActions?: (item: T) => ReactNode;
+  bordered?: boolean;
 }
 
 export const Table = <T,>({
@@ -23,12 +24,13 @@ export const Table = <T,>({
   emptyMessage = 'Nenhum registro encontrado.',
   rowClassName,
   renderActions,
+  bordered = false,
 }: TableProps<T>) => {
   const totalColunas = columns.length + (renderActions ? 1 : 0);
 
   return (
     <div className="table-responsive">
-      <table className="table table-hover align-middle mb-0">
+      <table className={`table table-hover align-middle mb-0 ${bordered ? 'table-bordered' : ''}`.trim()}>
         <thead className="btcc-table-head">
           <tr>
             {columns.map((col) => (

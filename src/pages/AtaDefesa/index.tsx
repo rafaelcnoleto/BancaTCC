@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Alert, Badge, Button, Card, Spinner, resolverVarianteStatus } from '../../components';
+import {
+  Alert,
+  Badge,
+  Button,
+  Card,
+  Spinner,
+  Table,
+  resolverVarianteStatus,
+  type TableColumn,
+} from '../../components';
 import { useAuth } from '../../contexts/AuthContext';
 import {
   formatarDataBR,
@@ -123,6 +132,33 @@ export const AtaDefesa = () => {
     (m) => (m.papel === 'PRESIDENTE' || m.papel === 'AVALIADOR') && m.statusConvite !== 'RECUSADO'
   );
 
+  const colunasNotas: TableColumn<MembroBanca>[] = [
+    {
+      header: 'Membro',
+      accessor: (m) => <span className="fw-medium">{nomeProfessor(m.professorId)}</span>,
+    },
+    {
+      header: 'Papel',
+      accessor: (m) => m.papel,
+    },
+    {
+      header: 'Nota (0–10)',
+      headerClassName: 'text-center',
+      className: 'text-center fw-bold',
+      accessor: (m) => {
+        const av = avaliacoes.find((item) => item.membroBancaId === m.id && !item.rascunho);
+        return av ? av.nota.toFixed(1).replace('.', ',') : '—';
+      },
+    },
+    {
+      header: 'Parecer',
+      accessor: (m) => {
+        const av = avaliacoes.find((item) => item.membroBancaId === m.id && !item.rascunho);
+        return av ? av.parecer : 'Avaliação pendente.';
+      },
+    },
+  ];
+
   const podeAssinar =
     sessao?.usuario.perfil === 'COORDENADOR' ||
     (sessao?.professor &&
@@ -201,34 +237,14 @@ export const AtaDefesa = () => {
         </p>
 
         <h2 className="h6 fw-bold mb-2">Notas e Pareceres dos Membros Titulares</h2>
-        <div className="table-responsive mb-4">
-          <table className="table table-bordered align-middle small">
-            <thead>
-              <tr>
-                <th>Membro</th>
-                <th>Papel</th>
-                <th className="text-center">Nota (0–10)</th>
-                <th>Parecer</th>
-              </tr>
-            </thead>
-            <tbody>
-              {titulares.map((m) => {
-                const av = avaliacoes.find(
-                  (item) => item.membroBancaId === m.id && !item.rascunho
-                );
-                return (
-                  <tr key={m.id}>
-                    <td className="fw-medium">{nomeProfessor(m.professorId)}</td>
-                    <td>{m.papel}</td>
-                    <td className="text-center fw-bold">
-                      {av ? av.nota.toFixed(1).replace('.', ',') : '—'}
-                    </td>
-                    <td>{av ? av.parecer : 'Avaliação pendente.'}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        <div className="mb-4 small">
+          <Table
+            columns={colunasNotas}
+            data={titulares}
+            keyExtractor={(m) => m.id}
+            emptyMessage="Nenhum membro titular registrado."
+            bordered
+          />
         </div>
 
         <div className="rounded-3 p-3 btcc-surface-subtle mb-4">

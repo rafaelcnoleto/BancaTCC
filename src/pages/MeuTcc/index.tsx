@@ -333,27 +333,23 @@ export const MeuTcc = () => {
         </div>
 
         <div className="btn-group" role="group" aria-label="Abas do TCC">
-          <button
-            type="button"
-            className={`btn btn-sm ${
-              abaAtiva === 'envio' ? 'btn-primary' : 'btn-outline-primary'
-            }`}
+          <Button
+            size="sm"
+            variant={abaAtiva === 'envio' ? 'primary' : 'outline-primary'}
+            icon="bi-file-earmark-pdf"
             disabled={!tcc}
             onClick={() => setAbaAtiva('envio')}
           >
-            <i className="bi bi-file-earmark-pdf me-1" aria-hidden="true" />
             Envio de PDF e Histórico
-          </button>
-          <button
-            type="button"
-            className={`btn btn-sm ${
-              abaAtiva === 'cadastro' ? 'btn-primary' : 'btn-outline-primary'
-            }`}
+          </Button>
+          <Button
+            size="sm"
+            variant={abaAtiva === 'cadastro' ? 'primary' : 'outline-primary'}
+            icon="bi-pencil-square"
             onClick={() => setAbaAtiva('cadastro')}
           >
-            <i className="bi bi-pencil-square me-1" aria-hidden="true" />
             {tcc ? 'Dados do TCC' : 'Cadastrar TCC'}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -512,14 +508,15 @@ export const MeuTcc = () => {
                   keyExtractor={(a) => a.id}
                   emptyMessage="Nenhuma versão PDF enviada ainda."
                   renderActions={(a) => (
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-outline-secondary"
+                    <Button
+                      size="sm"
+                      variant="outline-secondary"
                       title="Ver detalhes / download"
+                      aria-label={`Ver detalhes da versão ${a.versao}`}
                       onClick={() => setArquivoModal(a)}
                     >
                       <i className="bi bi-download" aria-hidden="true" />
-                    </button>
+                    </Button>
                   )}
                 />
 

@@ -365,30 +365,34 @@ export const AgendaBancas = () => {
         </h1>
 
         <div className="d-flex flex-wrap align-items-center gap-2">
-          <input
-            type="search"
-            className="form-control form-control-sm"
-            style={{ width: '210px' }}
-            placeholder="Buscar aluno ou título"
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
-          />
-          <select
-            className="form-select form-select-sm"
-            style={{ width: '175px' }}
-            value={filtroStatus}
-            onChange={(e) => setFiltroStatus(e.target.value)}
-            aria-label="Filtrar por status"
-          >
-            <option value="TODOS">Todos os status</option>
-            {(['SOLICITADA', 'CONFIRMADA', 'REAGENDADA', 'REALIZADA', 'CANCELADA'] as StatusBanca[]).map(
-              (st) => (
-                <option key={st} value={st}>
-                  {st}
-                </option>
-              )
-            )}
-          </select>
+          <div style={{ width: '210px' }}>
+            <Input
+              id="agenda-busca"
+              type="search"
+              size="sm"
+              containerClassName="mb-0"
+              ariaLabel="Buscar aluno ou título"
+              placeholder="Buscar aluno ou título"
+              value={busca}
+              onChange={setBusca}
+            />
+          </div>
+          <div style={{ width: '175px' }}>
+            <Select
+              id="agenda-filtro-status"
+              size="sm"
+              containerClassName="mb-0"
+              ariaLabel="Filtrar por status"
+              value={filtroStatus}
+              onChange={setFiltroStatus}
+              options={[
+                { value: 'TODOS', label: 'Todos os status' },
+                ...(
+                  ['SOLICITADA', 'CONFIRMADA', 'REAGENDADA', 'REALIZADA', 'CANCELADA'] as StatusBanca[]
+                ).map((st) => ({ value: st, label: st })),
+              ]}
+            />
+          </div>
           <Button size="sm" variant="outline-secondary" onClick={exportarCsv}>
             Exportar CSV
           </Button>

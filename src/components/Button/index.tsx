@@ -12,7 +12,8 @@ export type ButtonVariant =
   | 'outline-primary'
   | 'outline-secondary'
   | 'outline-success'
-  | 'outline-danger';
+  | 'outline-danger'
+  | 'link';
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   label?: string;
