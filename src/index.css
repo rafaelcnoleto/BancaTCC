@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BancaTCC — Paleta inspirada no preset Vesper (Dark padrão + Light Daylight)
+   BancaTCC — Paleta de cores (Modo escuro padrão e Modo claro)
    ========================================================================== */
 
 :root,
@@ -16,7 +16,7 @@
   --btcc-text: #ededed;
   --btcc-text-muted: #9a9a9a;
 
-  /* Cores primárias e secundárias (Vesper Peach & Mint) */
+  /* Cores primárias e secundárias (modo escuro) */
   --btcc-primary: #ffc799;
   --btcc-primary-hover: #ffb377;
   --btcc-primary-contrast: #101010;
@@ -32,7 +32,7 @@
   --btcc-info: #82cfff;
   --btcc-conflict-bg: rgba(255, 128, 128, 0.12);
 
-  /* Sidebar Vesper */
+  /* Sidebar (modo escuro) */
   --btcc-sidebar-bg: #121212;
   --btcc-sidebar-border: #232323;
   --btcc-sidebar-brand: #ffffff;
@@ -93,7 +93,7 @@
   --btcc-text: #1c1b18;
   --btcc-text-muted: #656159;
 
-  /* Cores primárias e secundárias (Vesper Daylight) */
+  /* Cores primárias e secundárias (modo claro) */
   --btcc-primary: #c46624;
   --btcc-primary-hover: #a8541a;
   --btcc-primary-contrast: #ffffff;
@@ -269,7 +269,7 @@ body {
   color: var(--btcc-text-muted);
 }
 
-/* Badges adaptados ao contraste Vesper */
+/* Badges adaptados ao contraste do tema */
 .btcc-badge-neutral {
   background-color: var(--btcc-surface-subtle);
   color: var(--btcc-text);
@@ -430,7 +430,7 @@ body {
 }
 
 /* ==========================================================================
-   Tela de Login Split-Screen (Figma 01 + Estética Vesper)
+   Tela de Login Split-Screen
    ========================================================================== */
 
 .btcc-login-wrapper {

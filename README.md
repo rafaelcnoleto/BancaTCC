@@ -2,7 +2,7 @@
 
 Aplicação web desenvolvida em **React + TypeScript + Vite + Bootstrap 5** com persistência REST simulada via **JSON Server (`0.17.4`)**, implementando o fluxo completo de submissão de versões em PDF, aprovação pelo orientador, solicitação e agendamento de bancas com checagem de conflitos, avaliação individual dos membros titulares, cálculo automático do resultado final e emissão de ata imprimível.
 
-Conta com sistema de temas (**Modo Escuro Vesper** como padrão, com paleta âmbar/pêssego e menta em alto contraste, e **Modo Claro** com alternância persistida em `localStorage`).
+Conta com sistema de temas (**Modo Escuro** como padrão, com paleta âmbar/pêssego e menta em alto contraste, e **Modo Claro** com alternância persistida em `localStorage`).
 
 ---
 
@@ -50,7 +50,7 @@ BancaTCC/
     │   └── TextArea/index.tsx
     ├── contexts/
     │   ├── AuthContext.tsx        # Estado da sessão simulada e contadores globais
-    │   └── ThemeContext.tsx       # Alternância entre modo escuro Vesper e modo claro
+    │   └── ThemeContext.tsx       # Alternância entre modo escuro e modo claro
     ├── models/                    # Entidades do MER, enums e regras puras de domínio
     │   ├── Usuario.ts, Curso.ts, Aluno.ts, Professor.ts, PeriodoLetivo.ts
     │   ├── Sala.ts, Tcc.ts, ArquivoTcc.ts, DisponibilidadeProfessor.ts
@@ -144,7 +144,7 @@ Todos os usuários pré-cadastrados utilizam senha **`123`** (a tela `/login` ta
 
 ### Obrigatórios (RF01–RF14)
 
-- [x] **RF01 — Login:** Autenticação simulada em `/usuarios` com redirecionamento por perfil (`ALUNO`, `PROFESSOR`, `COORDENADOR`).
+- [x] **RF01 — Login:** Autenticação simulada em `/usuarios` com redirecionamento por perfil (`ALUNO`, `PROFESSOR`, `COORDENADOR`) e controle de persistência de sessão via opção *Lembrar-me* (`localStorage` / `sessionStorage`).
 - [x] **RF02 — Manter salas:** CRUD completo de salas (nome, bloco, capacidade e projetor) em `/salas`, bloqueando exclusão quando há bancas vinculadas.
 - [x] **RF03 — Manter períodos letivos:** CRUD completo de períodos (descrição, janela de agendamento e prazos de envio) em `/periodos`.
 - [x] **RF04 — Manter professores:** CRUD de professores em `/usuarios` com titulação, SIAPE, área de atuação e indicação de membro externo + instituição de origem (além de CRUD de cursos e alunos).
@@ -161,13 +161,13 @@ Todos os usuários pré-cadastrados utilizam senha **`123`** (a tela `/login` ta
 
 ### Bônus (RF15–RF18)
 
-- [x] **RF15 — Disponibilidade do professor:** Cadastro de janelas de disponibilidade em `/disponibilidade` e exibição de horários livres em comum na grade de `/solicitar-banca`.
+- [x] **RF15 — Disponibilidade do professor:** Cadastro de janelas de disponibilidade em `/disponibilidade`, exibição de horários livres em comum na grade de `/solicitar-banca` e validação da janela do período e da disponibilidade dos titulares no agendamento manual.
 - [x] **RF16 — Gerar ata:** Ata oficial imprimível (`/bancas/:id/ata`) com composição, notas, pareceres, média final, resultado, controle de assinatura e estilização `@media print`.
 - [x] **RF17 — Notificações:** Central `/notificacoes` e sino na barra superior com contador de não lidas para eventos de envio de arquivo, convite, agendamento e resultado.
 - [x] **RF18 — Painel inicial:** `/inicio` adaptado por perfil com stepper de progresso (Aluno), resumo de orientações/bancas (Professor) e indicadores administrativos (Coordenador).
 
 ### Decisões de Implementação
 
-- **Identidade visual e acessibilidade:** Tema escuro inspirado no preset **Vesper** (`#101010` / `#ffc799` / `#99ffe4`) como padrão e variante clara (`#f6f5f1` / `#c46624` / `#0d8a6a`) com alternância na barra superior e na tela de login.
+- **Identidade visual e acessibilidade:** Tema escuro (`#101010` / `#ffc799` / `#99ffe4`) como padrão e variante clara (`#f6f5f1` / `#c46624` / `#0d8a6a`) com alternância na barra superior e na tela de login.
 - **Conflito de sala na agenda:** Apenas solicitações pendentes (`SOLICITADA`) conflitantes com bancas já confirmadas/reagendadas ou solicitações anteriores são destacadas como conflito (`Sala ocupada`), preservando a banca originalmente confirmada.
 - **Metadados de PDF:** Conforme simplificação permitida no roteiro, o JSON Server armazena os metadados do PDF (`nomeOriginal`, `tamanhoBytes`, `mimeType`, `hashSha256`, `versao`, `enviadoEm`), com conversão Base64 opcional para arquivos até 2 MB.
