@@ -158,14 +158,16 @@ export const MeuTcc = () => {
   if (carregando) return <Spinner label="Carregando dados do seu TCC..." />;
 
   const usuarioMap = new Map(usuarios.map((u) => [u.id, u]));
-  const profOptions = professores.map((p) => {
-    const u = usuarioMap.get(p.usuarioId);
-    const sufixoExterno = p.externo ? ` (Externo · ${p.instituicaoOrigem})` : '';
-    return {
-      value: p.id,
-      label: `${prefixoTitulacao(p.titulacao)} ${u?.nome ?? 'Professor'}${sufixoExterno}`,
-    };
-  });
+  const profOptions = professores
+    .filter((p) => usuarioMap.get(p.usuarioId)?.ativo !== false)
+    .map((p) => {
+      const u = usuarioMap.get(p.usuarioId);
+      const sufixoExterno = p.externo ? ` (Externo · ${p.instituicaoOrigem})` : '';
+      return {
+        value: p.id,
+        label: `${prefixoTitulacao(p.titulacao)} ${u?.nome ?? 'Professor'}${sufixoExterno}`,
+      };
+    });
 
   const validarCadastroTcc = (): boolean => {
     const errs: Record<string, string> = {};

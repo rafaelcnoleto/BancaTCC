@@ -519,6 +519,9 @@ export const PainelInicial = () => {
   const conflitos = dados.bancas.filter(
     (b) => bancaPossuiConflitoPendente(b, dados.bancas) !== null
   );
+  const cadastrosPendentes = dados.usuarios.filter(
+    (u) => !u.ativo && u.perfil !== 'COORDENADOR'
+  ).length;
 
   const colsCoord: TableColumn<Banca>[] = [
     { header: 'Data / hora', accessor: (b) => formatarDataHoraBR(b.dataHoraInicio) },
@@ -565,6 +568,19 @@ export const PainelInicial = () => {
           </Link>
         </div>
       </div>
+
+      {cadastrosPendentes > 0 && (
+        <Alert variant="warning" title={`${cadastrosPendentes} cadastro(s) aguardando aprovação`}>
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <span>
+              Há solicitações de autocadastro de alunos ou professores aguardando liberação de acesso.
+            </span>
+            <Link to="/usuarios" className="btn btn-sm btn-primary">
+              Revisar aprovações
+            </Link>
+          </div>
+        </Alert>
+      )}
 
       <div className="row g-3">
         <div className="col-sm-6 col-xl-3">

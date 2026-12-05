@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Alert, Button, Input, Modal } from '../../components';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -199,6 +199,13 @@ export const Login = () => {
                 {carregandoSessao ? 'Entrando...' : 'Entrar'}
               </Button>
             </form>
+
+            <div className="text-center small text-muted mt-3">
+              Não possui conta?{' '}
+              <Link to="/cadastro" className="text-decoration-none fw-semibold">
+                Criar conta
+              </Link>
+            </div>
           </div>
 
           <div className="btcc-login-card py-3 px-3">

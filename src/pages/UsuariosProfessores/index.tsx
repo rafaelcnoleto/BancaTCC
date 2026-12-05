@@ -11,17 +11,20 @@ import {
   type TableColumn,
 } from '../../components';
 import { useAuth } from '../../contexts/AuthContext';
-import type {
-  Aluno,
-  Curso,
-  MembroBanca,
-  Professor,
-  Tcc,
-  TitulacaoProfessor,
-  Usuario,
+import {
+  formatarDataHoraBR,
+  prefixoTitulacao,
+  type Aluno,
+  type Curso,
+  type MembroBanca,
+  type Professor,
+  type Tcc,
+  type TitulacaoProfessor,
+  type Usuario,
 } from '../../models';
 import {
   alunoService,
+  authService,
   cursoService,
   membroBancaService,
   professorService,
@@ -30,8 +33,8 @@ import {
 } from '../../services';
 
 export const UsuariosProfessores = () => {
-  const { sessao } = useAuth();
-  const [aba, setAba] = useState<'professores' | 'cursos' | 'alunos'>('professores');
+  const { sessao, atualizarContadores } = useAuth();
+  const [aba, setAba] = useState<'aprovacoes' | 'professores' | 'cursos' | 'alunos'>('professores');
 
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
   const [professores, setProfessores] = useState<Professor[]>([]);
@@ -356,6 +359,93 @@ export const UsuariosProfessores = () => {
     }
   };
 
+  const aprovarCadastroUsuario = async (usuario: Usuario) => {
+    setErro(null);
+    setSucesso(null);
+    setSalvando(true);
+    try {
+      await authService.aprovarCadastro(usuario.id);
+      setSucesso(`Cadastro de ${usuario.nome} (${usuario.perfil}) aprovado com acesso liberado.`);
+      await Promise.all([carregar(), atualizarContadores()]);
+    } catch (err) {
+      setErro(err instanceof Error ? err.message : 'Erro ao aprovar cadastro.');
+    } finally {
+      setSalvando(false);
+    }
+  };
+
+  const recusarCadastroUsuario = async (usuario: Usuario) => {
+    setErro(null);
+    setSucesso(null);
+    setSalvando(true);
+    try {
+      await authService.recusarCadastro(usuario.id);
+      setSucesso(`Solicitação de cadastro de ${usuario.nome} recusada e removida.`);
+      await Promise.all([carregar(), atualizarContadores()]);
+    } catch (err) {
+      setErro(err instanceof Error ? err.message : 'Erro ao recusar cadastro.');
+    } finally {
+      setSalvando(false);
+    }
+  };
+
+  const pendentes = usuarios
+    .filter((u) => !u.ativo && (u.perfil === 'ALUNO' || u.perfil === 'PROFESSOR'))
+    .sort((a, b) => b.criadoEm.localeCompare(a.criadoEm));
+  const profPorUsuarioMap = new Map(professores.map((p) => [p.usuarioId, p]));
+  const alunoPorUsuarioMap = new Map(alunos.map((a) => [a.usuarioId, a]));
+
+  const colsPendentes: TableColumn<Usuario>[] = [
+    {
+      header: 'Solicitante',
+      accessor: (u) => (
+        <div>
+          <div className="fw-semibold">{u.nome}</div>
+          <div className="small text-muted">{u.email}</div>
+        </div>
+      ),
+    },
+    {
+      header: 'Perfil',
+      accessor: (u) => (
+        <Badge variant={u.perfil === 'PROFESSOR' ? 'primary' : 'info'}>{u.perfil}</Badge>
+      ),
+    },
+    {
+      header: 'Dados informados',
+      accessor: (u) => {
+        if (u.perfil === 'ALUNO') {
+          const al = alunoPorUsuarioMap.get(u.id);
+          const curso = al ? cursoMap.get(al.cursoId) : undefined;
+          return (
+            <div className="small">
+              <div>
+                <strong>Matrícula:</strong> {al?.matricula ?? '—'}
+              </div>
+              <div className="text-muted">{curso ? `${curso.nome} (${curso.codigo})` : '—'}</div>
+            </div>
+          );
+        }
+        const pr = profPorUsuarioMap.get(u.id);
+        return (
+          <div className="small">
+            <div>
+              <strong>{pr ? prefixoTitulacao(pr.titulacao) : 'Docente'}</strong> · SIAPE{' '}
+              {pr?.siape ?? '—'}
+            </div>
+            <div className="text-muted">
+              {pr?.areaAtuacao ?? '—'} · {pr?.externo ? `Externo (${pr.instituicaoOrigem})` : pr?.instituicaoOrigem ?? '—'}
+            </div>
+          </div>
+        );
+      },
+    },
+    {
+      header: 'Solicitado em',
+      accessor: (u) => <span className="small">{formatarDataHoraBR(u.criadoEm)}</span>,
+    },
+  ];
+
   const colsProf: TableColumn<Professor>[] = [
     {
       header: 'Professor',
@@ -363,7 +453,10 @@ export const UsuariosProfessores = () => {
         const u = userMap.get(p.usuarioId);
         return (
           <div>
-            <div className="fw-semibold">{u?.nome ?? '—'}</div>
+            <div className="fw-semibold d-flex align-items-center gap-2">
+              <span>{u?.nome ?? '—'}</span>
+              {u && !u.ativo && <Badge variant="warning">Pendente</Badge>}
+            </div>
             <div className="small text-muted">{u?.email}</div>
           </div>
         );
@@ -401,7 +494,10 @@ export const UsuariosProfessores = () => {
         const u = userMap.get(a.usuarioId);
         return (
           <div>
-            <div className="fw-semibold">{u?.nome ?? '—'}</div>
+            <div className="fw-semibold d-flex align-items-center gap-2">
+              <span>{u?.nome ?? '—'}</span>
+              {u && !u.ativo && <Badge variant="warning">Pendente</Badge>}
+            </div>
             <div className="small text-muted">{u?.email}</div>
           </div>
         );
@@ -427,6 +523,13 @@ export const UsuariosProfessores = () => {
         <div className="btn-group" role="group" aria-label="Gerenciamento acadêmico">
           <Button
             size="sm"
+            variant={aba === 'aprovacoes' ? 'primary' : 'outline-primary'}
+            onClick={() => setAba('aprovacoes')}
+          >
+            Aprovações ({pendentes.length})
+          </Button>
+          <Button
+            size="sm"
             variant={aba === 'professores' ? 'primary' : 'outline-primary'}
             onClick={() => setAba('professores')}
           >
@@ -449,6 +552,17 @@ export const UsuariosProfessores = () => {
         </div>
       </div>
 
+      {pendentes.length > 0 && aba !== 'aprovacoes' && (
+        <Alert variant="warning" title={`${pendentes.length} cadastro(s) aguardando aprovação`}>
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <span>Existem novos alunos ou professores aguardando liberação de acesso.</span>
+            <Button size="sm" variant="primary" onClick={() => setAba('aprovacoes')}>
+              Revisar aprovações
+            </Button>
+          </div>
+        </Alert>
+      )}
+
       {erro && (
         <Alert variant="danger" onClose={() => setErro(null)}>
           {erro}
@@ -458,6 +572,37 @@ export const UsuariosProfessores = () => {
         <Alert variant="success" onClose={() => setSucesso(null)}>
           {sucesso}
         </Alert>
+      )}
+
+      {aba === 'aprovacoes' && (
+        <Card title="Cadastros pendentes de aprovação">
+          <Table
+            columns={colsPendentes}
+            data={pendentes}
+            keyExtractor={(u) => u.id}
+            emptyMessage="Nenhum cadastro aguardando aprovação no momento."
+            renderActions={(u) => (
+              <div className="d-inline-flex gap-1">
+                <Button
+                  size="sm"
+                  variant="success"
+                  disabled={salvando}
+                  onClick={() => void aprovarCadastroUsuario(u)}
+                >
+                  Aprovar
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline-danger"
+                  disabled={salvando}
+                  onClick={() => void recusarCadastroUsuario(u)}
+                >
+                  Recusar
+                </Button>
+              </div>
+            )}
+          />
+        </Card>
       )}
 
       {aba === 'professores' && (

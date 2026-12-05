@@ -145,7 +145,10 @@ export const SolicitarBanca = () => {
         const listaArquivos = await arquivoService.listarPorTcc(tccEncontrado.id);
         setArquivos(listaArquivos);
 
-        const candidatos = listaProfs.filter((p) => p.id !== tccEncontrado.orientadorId);
+        const candidatos = listaProfs.filter((p) => {
+          const usuario = listaUsers.find((u) => u.id === p.usuarioId);
+          return p.id !== tccEncontrado.orientadorId && usuario?.ativo !== false;
+        });
         if (candidatos[0]) setAvaliador1Id((prev) => prev || String(candidatos[0].id));
         if (candidatos[1]) setAvaliador2Id((prev) => prev || String(candidatos[1].id));
       }
@@ -326,7 +329,7 @@ export const SolicitarBanca = () => {
 
   // Lista de professores disponíveis para avaliação (excluindo orientador, que é o Presidente)
   const opcoesAvaliadores = professores
-    .filter((p) => p.id !== tcc.orientadorId)
+    .filter((p) => p.id !== tcc.orientadorId && usuarioMap.get(p.usuarioId)?.ativo !== false)
     .map((p) => ({ value: p.id, label: nomeProfessor(p.id) }));
 
   const professoresTitularesIds = [

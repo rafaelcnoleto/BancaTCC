@@ -7,6 +7,7 @@ import type { PerfilUsuario } from '../models';
 import { AgendaBancas } from '../pages/AgendaBancas';
 import { AtaDefesa } from '../pages/AtaDefesa';
 import { AvaliacaoBanca } from '../pages/AvaliacaoBanca';
+import { Cadastro } from '../pages/Cadastro';
 import { Disponibilidade } from '../pages/Disponibilidade';
 import { Login } from '../pages/Login';
 import { MeuTcc } from '../pages/MeuTcc';
@@ -66,6 +67,10 @@ export const AppRoutes = () => {
       <Route
         path="/login"
         element={sessao ? <Navigate to="/inicio" replace /> : <Login />}
+      />
+      <Route
+        path="/cadastro"
+        element={sessao ? <Navigate to="/inicio" replace /> : <Cadastro />}
       />
 
       <Route

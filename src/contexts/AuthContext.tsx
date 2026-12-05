@@ -1,9 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
-import type { PeriodoLetivo } from '../models';
+import type { PeriodoLetivo, Usuario } from '../models';
 import {
   authService,
   notificacaoService,
   periodoService,
+  type CadastroAlunoParams,
+  type CadastroProfessorParams,
   type SessaoUsuario,
 } from '../services';
 
@@ -13,6 +15,8 @@ interface AuthContextValue {
   naoLidas: number;
   carregandoSessao: boolean;
   entrar: (email: string, senha: string, lembrar?: boolean) => Promise<SessaoUsuario>;
+  cadastrarAluno: (dados: CadastroAlunoParams) => Promise<Usuario>;
+  cadastrarProfessor: (dados: CadastroProfessorParams) => Promise<Usuario>;
   sair: () => void;
   atualizarContadores: () => Promise<void>;
 }
@@ -45,6 +49,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     void atualizarContadores();
   }, [atualizarContadores, sessao?.usuario.id]);
 
+  const finalizarAutenticacao = async (novaSessao: SessaoUsuario): Promise<SessaoUsuario> => {
+    setSessao(novaSessao);
+    const [periodos, notificacoes] = await Promise.all([
+      periodoService.listar(),
+      notificacaoService.listarPorUsuario(novaSessao.usuario.id),
+    ]);
+    setPeriodoAtivo(periodos[0] ?? null);
+    setNaoLidas(notificacoes.filter((n) => !n.lida).length);
+    return novaSessao;
+  };
+
   const entrar = async (
     email: string,
     senha: string,
@@ -53,14 +68,25 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setCarregandoSessao(true);
     try {
       const novaSessao = await authService.login(email, senha, lembrar);
-      setSessao(novaSessao);
-      const [periodos, notificacoes] = await Promise.all([
-        periodoService.listar(),
-        notificacaoService.listarPorUsuario(novaSessao.usuario.id),
-      ]);
-      setPeriodoAtivo(periodos[0] ?? null);
-      setNaoLidas(notificacoes.filter((n) => !n.lida).length);
-      return novaSessao;
+      return await finalizarAutenticacao(novaSessao);
+    } finally {
+      setCarregandoSessao(false);
+    }
+  };
+
+  const cadastrarAluno = async (dados: CadastroAlunoParams): Promise<Usuario> => {
+    setCarregandoSessao(true);
+    try {
+      return await authService.cadastrarAluno(dados);
+    } finally {
+      setCarregandoSessao(false);
+    }
+  };
+
+  const cadastrarProfessor = async (dados: CadastroProfessorParams): Promise<Usuario> => {
+    setCarregandoSessao(true);
+    try {
+      return await authService.cadastrarProfessor(dados);
     } finally {
       setCarregandoSessao(false);
     }
@@ -80,6 +106,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         naoLidas,
         carregandoSessao,
         entrar,
+        cadastrarAluno,
+        cadastrarProfessor,
         sair,
         atualizarContadores,
       }}
