@@ -126,10 +126,33 @@ export const UsuariosProfessores = () => {
 
   const validarProf = (): boolean => {
     const errs: Record<string, string> = {};
+    const emailLimpo = profEmail.trim().toLowerCase();
+    const siapeLimpo = profSiape.trim().toLowerCase();
+    const profEmEdicao = editProfId !== null ? professores.find((p) => p.id === editProfId) : null;
+
     if (!profNome.trim()) errs.nome = 'Informe o nome do professor.';
-    if (!profEmail.trim() || !profEmail.includes('@')) errs.email = 'Informe um e-mail válido.';
+    if (!emailLimpo || !emailLimpo.includes('@')) {
+      errs.email = 'Informe um e-mail válido.';
+    } else if (
+      usuarios.some(
+        (u) => u.id !== profEmEdicao?.usuarioId && u.email.trim().toLowerCase() === emailLimpo
+      )
+    ) {
+      errs.email = 'Já existe um usuário cadastrado com este e-mail.';
+    }
+
     if (!editProfId && !profSenha.trim()) errs.senha = 'Informe a senha inicial.';
-    if (!profSiape.trim()) errs.siape = 'Informe o SIAPE / registro.';
+
+    if (!siapeLimpo) {
+      errs.siape = 'Informe o SIAPE / registro.';
+    } else if (
+      professores.some(
+        (p) => p.id !== editProfId && p.siape.trim().toLowerCase() === siapeLimpo
+      )
+    ) {
+      errs.siape = 'Já existe um professor cadastrado com este SIAPE.';
+    }
+
     if (!profArea.trim()) errs.area = 'Informe a área de atuação.';
     if (!profInstituicao.trim()) errs.instituicao = 'Informe a instituição de origem.';
     setErrosProf(errs);
@@ -236,8 +259,17 @@ export const UsuariosProfessores = () => {
     setErro(null);
     setSucesso(null);
     const errs: Record<string, string> = {};
+    const codigoLimpo = cursoCodigo.trim().toUpperCase();
     if (!cursoNome.trim()) errs.nome = 'Informe o nome do curso.';
-    if (!cursoCodigo.trim()) errs.codigo = 'Informe a sigla/código (ex.: BCC).';
+    if (!codigoLimpo) {
+      errs.codigo = 'Informe a sigla/código (ex.: BCC).';
+    } else if (
+      cursos.some(
+        (c) => c.id !== editCursoId && c.codigo.trim().toUpperCase() === codigoLimpo
+      )
+    ) {
+      errs.codigo = 'Já existe um curso cadastrado com este código.';
+    }
     setErrosCurso(errs);
     if (Object.keys(errs).length > 0) return;
 
@@ -295,9 +327,31 @@ export const UsuariosProfessores = () => {
     setErro(null);
     setSucesso(null);
     const errs: Record<string, string> = {};
+    const emailLimpo = alunoEmail.trim().toLowerCase();
+    const matriculaLimpa = alunoMatricula.trim().toLowerCase();
+    const alunoEmEdicao = editAlunoId !== null ? alunos.find((a) => a.id === editAlunoId) : null;
+
     if (!alunoNome.trim()) errs.nome = 'Informe o nome do aluno.';
-    if (!alunoEmail.trim() || !alunoEmail.includes('@')) errs.email = 'Informe um e-mail válido.';
-    if (!alunoMatricula.trim()) errs.matricula = 'Informe a matrícula.';
+    if (!emailLimpo || !emailLimpo.includes('@')) {
+      errs.email = 'Informe um e-mail válido.';
+    } else if (
+      usuarios.some(
+        (u) => u.id !== alunoEmEdicao?.usuarioId && u.email.trim().toLowerCase() === emailLimpo
+      )
+    ) {
+      errs.email = 'Já existe um usuário cadastrado com este e-mail.';
+    }
+
+    if (!matriculaLimpa) {
+      errs.matricula = 'Informe a matrícula.';
+    } else if (
+      alunos.some(
+        (a) => a.id !== editAlunoId && a.matricula.trim().toLowerCase() === matriculaLimpa
+      )
+    ) {
+      errs.matricula = 'Já existe um aluno cadastrado com esta matrícula.';
+    }
+
     if (!alunoCursoId) errs.curso = 'Selecione o curso.';
     setErrosAluno(errs);
     if (Object.keys(errs).length > 0) return;
