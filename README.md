@@ -58,6 +58,7 @@ BancaTCC/
     │   └── regrasBanca.ts         # Validação PDF (<=20MB), SHA-256, conflitos e cálculo de média
     ├── pages/                     # Telas por rota e perfil
     │   ├── Login/index.tsx
+    │   ├── Cadastro/index.tsx
     │   ├── PainelInicial/index.tsx
     │   ├── MeuTcc/index.tsx
     │   ├── SolicitarBanca/index.tsx
@@ -144,10 +145,10 @@ Todos os usuários pré-cadastrados utilizam senha **`123`** (a tela `/login` ta
 
 ### Obrigatórios (RF01–RF14)
 
-- [x] **RF01 — Login:** Autenticação simulada em `/usuarios` com redirecionamento por perfil (`ALUNO`, `PROFESSOR`, `COORDENADOR`) e controle de persistência de sessão via opção *Lembrar-me* (`localStorage` / `sessionStorage`).
+- [x] **RF01 — Login:** Autenticação simulada com redirecionamento por perfil (`ALUNO`, `PROFESSOR`, `COORDENADOR`), controle de persistência de sessão via opção *Lembrar-me* (`localStorage` / `sessionStorage`) e autocadastro público em `/cadastro` para alunos e professores (com acesso liberado após aprovação da coordenação).
 - [x] **RF02 — Manter salas:** CRUD completo de salas (nome, bloco, capacidade e projetor) em `/salas`, bloqueando exclusão quando há bancas vinculadas.
 - [x] **RF03 — Manter períodos letivos:** CRUD completo de períodos (descrição, janela de agendamento e prazos de envio) em `/periodos`.
-- [x] **RF04 — Manter professores:** CRUD de professores em `/usuarios` com titulação, SIAPE, área de atuação e indicação de membro externo + instituição de origem (além de CRUD de cursos e alunos).
+- [x] **RF04 — Manter professores:** CRUD de professores em `/usuarios` com titulação, SIAPE, área de atuação e indicação de membro externo + instituição de origem (além de CRUD de cursos e alunos, aba **Aprovações** para solicitações pendentes e validação de unicidade de `e-mail`, `SIAPE`, `matrícula` e `código` de curso).
 - [x] **RF05 — Cadastrar TCC:** Cadastro e edição de título, resumo, palavras-chave, orientador, coorientador opcional e período letivo em `/meu-tcc`.
 - [x] **RF06 — Enviar PDF:** Envio de versões (`PRE_BANCA`, `VERSAO_CORRIGIDA`, `VERSAO_FINAL`) com cálculo real de hash SHA-256 via Web Crypto API e persistência em `/arquivos`.
 - [x] **RF07 — Validar arquivo:** Aceita somente `application/pdf` (`.pdf`) até **20 MB**, exibindo erro claro no padrão Bootstrap (`is-invalid`) caso contrário.
@@ -171,3 +172,4 @@ Todos os usuários pré-cadastrados utilizam senha **`123`** (a tela `/login` ta
 - **Identidade visual e acessibilidade:** Tema escuro (`#101010` / `#ffc799` / `#99ffe4`) como padrão e variante clara (`#f6f5f1` / `#c46624` / `#0d8a6a`) com alternância na barra superior e na tela de login.
 - **Conflito de sala na agenda:** Apenas solicitações pendentes (`SOLICITADA`) conflitantes com bancas já confirmadas/reagendadas ou solicitações anteriores são destacadas como conflito (`Sala ocupada`), preservando a banca originalmente confirmada.
 - **Metadados de PDF:** Conforme simplificação permitida no roteiro, o JSON Server armazena os metadados do PDF (`nomeOriginal`, `tamanhoBytes`, `mimeType`, `hashSha256`, `versao`, `enviadoEm`), com conversão Base64 opcional para arquivos até 2 MB.
+- **Aprovação de autocadastro:** Novos cadastros públicos de aluno ou professor são gravados com `ativo: false` (campo `ativo` da entidade `USUARIO` no MER) e permanecem bloqueados no login até serem aprovados (ou removidos na recusa) pelo coordenador na aba **Aprovações** de `/usuarios`.
